@@ -1,0 +1,43 @@
+@model List<Baker.WebUI.DTOs.Testimonials.ResultTestimonialDto>
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<div class="col-lg-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Referans Listesi</h4>
+            <a asp-action="CreateTestimonial" class="btn btn-primary mb-3">Yeni Referans Ekle</a>
+            <div class="table-responsive">
+                <table class="table table-striped" style="table-layout: fixed; width: 100%;">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">#</th>
+                            <th style="width: 120px;">Ad</th>
+                            <th style="width: 130px;">Başlık</th>
+                            <th>Açıklama</th>
+                            <th style="width: 160px;">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null)
+                        {
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.testimonialId</td>
+                                    <td>@item.name</td>
+                                    <td>@item.title</td>
+                                    <td style="white-space: normal; word-wrap: break-word;">@item.description</td>
+                                    <td>
+                                        <a asp-action="DeleteTestimonial" asp-route-id="@item.testimonialId" class="btn btn-danger btn-sm">Sil</a>
+                                        <a asp-action="UpdateTestimonial" asp-route-id="@item.testimonialId" class="btn btn-warning btn-sm">Güncelle</a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

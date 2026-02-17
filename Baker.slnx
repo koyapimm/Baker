@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Baker.WebApi/Baker.WebApi.csproj" />
+  <Project Path="Baker.WebUI/Baker.WebUI.csproj" Id="bd0b3c51-92e0-4d2f-a5df-7376cd53182f" />
+</Solution>

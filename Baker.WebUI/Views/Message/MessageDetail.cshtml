@@ -1,0 +1,35 @@
+@model Baker.WebUI.DTOs.Messages.ResultMessageDto
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Mesaj Detayı</h4>
+            @if (Model != null)
+            {
+                <div class="form-group">
+                    <label><strong>Gönderen:</strong></label>
+                    <p>@Model.name</p>
+                </div>
+                <div class="form-group">
+                    <label><strong>E-posta:</strong></label>
+                    <p>@Model.email</p>
+                </div>
+                <div class="form-group">
+                    <label><strong>Konu:</strong></label>
+                    <p>@Model.subject</p>
+                </div>
+                <div class="form-group">
+                    <label><strong>Tarih:</strong></label>
+                    <p>@Model.sendDate.ToString("dd.MM.yyyy HH:mm")</p>
+                </div>
+                <div class="form-group">
+                    <label><strong>Mesaj İçeriği:</strong></label>
+                    <p>@Model.content</p>
+                </div>
+            }
+            <a asp-action="MessageList" class="btn btn-primary">Geri Dön</a>
+        </div>
+    </div>
+</div>

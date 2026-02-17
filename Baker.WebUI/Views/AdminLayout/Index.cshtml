@@ -1,0 +1,132 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="col-12 grid-margin">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Dashboard</h4>
+            <p class="text-muted">Baker Yönetim Paneline Hoş Geldiniz!</p>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-left-primary">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1">Toplam Ürün</p>
+                    <h3 class="font-weight-bold mb-0">@ViewBag.ProductCount</h3>
+                </div>
+                <div class="icon-circle bg-primary">
+                    <i class="mdi mdi-food text-white" style="font-size: 24px;"></i>
+                </div>
+            </div>
+            <a href="/Product/ProductList" class="text-primary mt-2 d-block">Ürünleri Yönet <i class="mdi mdi-arrow-right"></i></a>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-left-success">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1">Kategoriler</p>
+                    <h3 class="font-weight-bold mb-0">@ViewBag.CategoryCount</h3>
+                </div>
+                <div class="icon-circle bg-success">
+                    <i class="mdi mdi-shape text-white" style="font-size: 24px;"></i>
+                </div>
+            </div>
+            <a href="/Category/CategoryList" class="text-success mt-2 d-block">Kategorileri Yönet <i class="mdi mdi-arrow-right"></i></a>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-left-warning">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1">Sefler</p>
+                    <h3 class="font-weight-bold mb-0">@ViewBag.ChefCount</h3>
+                </div>
+                <div class="icon-circle bg-warning">
+                    <i class="mdi mdi-account-multiple text-white" style="font-size: 24px;"></i>
+                </div>
+            </div>
+            <a href="/Chef/ChefList" class="text-warning mt-2 d-block">Şefleri Yönet <i class="mdi mdi-arrow-right"></i></a>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-left-info">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1">Hizmetler</p>
+                    <h3 class="font-weight-bold mb-0">@ViewBag.ServiceCount</h3>
+                </div>
+                <div class="icon-circle bg-info">
+                    <i class="mdi mdi-room-service text-white" style="font-size: 24px;"></i>
+                </div>
+            </div>
+            <a href="/Service/ServiceList" class="text-info mt-2 d-block">Hizmetleri Yönet <i class="mdi mdi-arrow-right"></i></a>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-left-danger">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1">Okunmamış Mesajlar</p>
+                    <h3 class="font-weight-bold mb-0">@ViewBag.MessageCount</h3>
+                </div>
+                <div class="icon-circle bg-danger">
+                    <i class="mdi mdi-email text-white" style="font-size: 24px;"></i>
+                </div>
+            </div>
+            <a href="/Message/MessageList" class="text-danger mt-2 d-block">Mesajları Gör <i class="mdi mdi-arrow-right"></i></a>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4 grid-margin stretch-card">
+    <div class="card border-left-secondary">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1">Galeri</p>
+                    <h3 class="font-weight-bold mb-0">@ViewBag.GalleryCount</h3>
+                </div>
+                <div class="icon-circle bg-secondary">
+                    <i class="mdi mdi-image-multiple text-white" style="font-size: 24px;"></i>
+                </div>
+            </div>
+            <a href="/Gallery/GalleryList" class="text-secondary mt-2 d-block">Galeriyi Yönet <i class="mdi mdi-arrow-right"></i></a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .icon-circle {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .border-left-primary { border-left: 4px solid #6f42c1 !important; }
+    .border-left-success { border-left: 4px solid #28a745 !important; }
+    .border-left-warning { border-left: 4px solid #ffc107 !important; }
+    .border-left-info { border-left: 4px solid #17a2b8 !important; }
+    .border-left-danger { border-left: 4px solid #dc3545 !important; }
+    .border-left-secondary { border-left: 4px solid #6c757d !important; }
+</style>

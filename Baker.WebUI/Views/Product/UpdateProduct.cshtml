@@ -1,0 +1,41 @@
+@model Baker.WebUI.DTOs.Products.UpdateProductDto
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Ürün Güncelle</h4>
+            <form asp-action="UpdateProduct" asp-controller="Product" method="post">
+                <input type="hidden" asp-for="productId" />
+                <div class="form-group">
+                    <label>Ürün Adı</label>
+                    <input type="text" class="form-control" asp-for="name" placeholder="Ürün Adı">
+                </div>
+                <div class="form-group">
+                    <label>Fiyat</label>
+                    <input type="number" step="0.01" class="form-control" asp-for="price" value="@Model.price.ToString(System.Globalization.CultureInfo.InvariantCulture)" placeholder="Fiyat">
+                </div>
+                <div class="form-group">
+                    <label>Görsel URL</label>
+                    <input type="text" class="form-control" asp-for="imageUrl" placeholder="Görsel URL">
+                </div>
+                <div class="form-group">
+                    <label>Kategori</label>
+                    <select class="form-control" asp-for="categoryId">
+                        <option value="">Kategori Seçin</option>
+                        @if (ViewBag.Categories != null)
+                        {
+                            foreach (var cat in ViewBag.Categories)
+                            {
+                                <option value="@cat.categoryId">@cat.categoryName</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary mr-2">Güncelle</button>
+                <a asp-action="ProductList" class="btn btn-light">İptal</a>
+            </form>
+        </div>
+    </div>
+</div>
